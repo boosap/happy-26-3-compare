@@ -820,7 +820,7 @@
     <div class="help-body">
       <div class="help-item">
         <h3>추천 점수 기준 (100점 만점)</h3>
-        <p><b>출퇴근 40점</b>(을지로+도곡 합계시간 24 + 더 오래 걸리는 쪽 균형 16) + <b>면적·공급 30점</b>(전용면적 20 + 총 호수 10) + <b>월 부담 30점</b>(관리비 제외 실질 월부담이 낮을수록 고득점).</p>
+        <p><b>출퇴근 40점</b>(을지로+도곡 편도 합계시간, 62분↓ 만점·초과 1분당 -0.55점·최저 5점) + <b>면적·공급 30점</b>(전용면적 20 + 총 호수 10) + <b>월 부담 30점</b>(관리비 제외 실질 월부담이 낮을수록 고득점).</p>
       </div>
       <div class="help-item">
         <h3>공가 · 예비 (우·일·예)</h3>
@@ -1086,16 +1086,13 @@ function summarizeTypes(types, maxConv, withMgmt) {
 }
 
 function scoreItem(c, s) {
-  const sumPts = Math.max(4, Math.min(24, Math.round(24 - Math.max(0, c.sum - 62) * 0.34)));
-  const worst = Math.max(c.nam, c.dogok);
-  const balPts = worst <= 40 ? 16 : worst <= 45 ? 14 : worst <= 52 ? 11 : worst <= 60 ? 8 : worst <= 70 ? 4 : 1;
-  const commute = sumPts + balPts;
+  const commute = Math.max(5, Math.min(40, Math.round(40 - Math.max(0, c.sum - 62) * 0.55)));
   const areaPts = s.maxEx >= 58 ? 20 : s.maxEx >= 45 ? 16 : s.maxEx >= 38 ? 12 : s.maxEx >= 28 ? 8 : 4;
   const supplyPts = s.count >= 15 ? 10 : s.count >= 8 ? 7 : s.count >= 4 ? 4 : 2;
   const space = areaPts + supplyPts;
   const m = s.minExMgmt;
   const cost = m <= 45 ? 30 : m <= 55 ? 27 : m <= 65 ? 24 : m <= 75 ? 21 : m <= 85 ? 18 : m <= 95 ? 15 : m <= 105 ? 12 : m <= 115 ? 9 : m <= 130 ? 6 : 3;
-  return { commute, sumPts, balPts, space, areaPts, supplyPts, cost, total: commute + space + cost };
+  return { commute, space, areaPts, supplyPts, cost, total: commute + space + cost };
 }
 
 function getVisible() {
