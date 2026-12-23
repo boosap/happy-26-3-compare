@@ -69,7 +69,7 @@
 
   /* Drawer */
   .drawer {
-    width: 408px; flex-shrink: 0; height: 100dvh; overflow-y: auto; overflow-x: hidden;
+    width: 432px; flex-shrink: 0; height: 100dvh; overflow-y: auto; overflow-x: hidden;
     background: var(--bg); border-right: 1px solid var(--border);
     display: flex; flex-direction: column;
   }
@@ -95,8 +95,8 @@
 
   /* Search + budget box + sort */
   .search-bar {
-    padding: 9px 14px 8px; border-bottom: 1px solid var(--border); background: var(--bg);
-    display: flex; flex-direction: column; gap: 8px;
+    padding: 10px 14px 9px; border-bottom: 1px solid var(--border); background: var(--bg);
+    display: flex; flex-direction: column; gap: 9px;
   }
   .search-row { display: flex; align-items: center; gap: 7px; }
   .search-wrap { position: relative; flex: 1; min-width: 0; }
@@ -126,22 +126,21 @@
   /* Budget box */
   .budget-box {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 5px;
+    padding: 9px 11px; display: flex; flex-direction: column; gap: 7px;
   }
   .b-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
   }
-  .b-title { font-size: 11px; font-weight: 800; color: var(--sub); white-space: nowrap; }
+  .b-title { font-size: 11.5px; font-weight: 800; color: var(--fg); white-space: nowrap; }
   .b-acts { display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
   .bpill {
-    height: 23px; padding: 0 7px; border-radius: 999px;
+    height: 25px; padding: 0 9px; border-radius: 999px;
     border: 1px solid var(--border); background: var(--bg); color: var(--sub);
-    font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
     display: inline-flex; align-items: center; justify-content: center;
   }
   .bpill:hover { background: var(--surface-2); color: var(--fg); }
   .bpill.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-  .bpill.conv.on { background: #0f766e; color: #ffffff; border-color: #0f766e; }
   .bpill.mgmt.on { background: var(--accent); color: #ffffff; border-color: var(--accent); }
   .bpill.reset { display: none; color: var(--warn-fg); border-color: rgba(245,158,11,0.35); background: var(--warn-bg); }
   .bpill.reset.show { display: inline-flex; }
@@ -182,8 +181,8 @@
   }
   button.lrow {
     width: 100%; background: none; border: 0; border-bottom: 1px solid var(--border);
-    padding: 11px 14px; text-align: left; color: inherit; font: inherit; cursor: pointer;
-    display: flex; align-items: center; gap: 10px;
+    padding: 13px 14px; text-align: left; color: inherit; font: inherit; cursor: pointer;
+    display: flex; align-items: center; gap: 11px;
     transition: background 0.12s ease;
   }
   button.lrow:hover { background: var(--surface); }
@@ -196,15 +195,15 @@
   .lrow-badge.sh { background: var(--sh-soft); border-color: rgba(37,99,235,0.28); color: var(--sh); }
   .lrow-badge.youth { background: var(--youth-soft); border-color: rgba(124,58,237,0.28); color: var(--youth); }
   .lb-cat { font-size: 9.5px; font-weight: 800; letter-spacing: -0.02em; opacity: 0.92; }
-  .lb-py { font-size: 11.4px; font-weight: 800; letter-spacing: -0.03em; margin-top: 1px; white-space: nowrap; }
-  .lrow-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .lrow-top { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .lb-py { font-size: 12px; font-weight: 800; letter-spacing: -0.03em; margin-top: 1px; white-space: nowrap; }
+  .lrow-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .lrow-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .rk {
     font-size: 10px; font-weight: 800; padding: 1px 5.5px; border-radius: 5px; white-space: nowrap; flex-shrink: 0;
     background: var(--surface); border: 1px solid var(--border); font-variant-numeric: tabular-nums;
   }
   .rk.top { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-  .lrow-name { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lrow-name { font-size: 14.5px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tbadge {
     font-size: 10px; font-weight: 700; padding: 1.5px 6px; border-radius: 999px; color: #fff; white-space: nowrap; flex-shrink: 0;
   }
@@ -215,14 +214,23 @@
     background: var(--surface); border: 1px solid var(--border); color: var(--sub); white-space: nowrap; flex-shrink: 0;
   }
   .sub-chip.vac { background: var(--good-bg); border-color: rgba(16,185,129,0.28); color: var(--good-fg); }
-  .lrow-price { font-size: 12.1px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lrow-price span { font-weight: 600; color: var(--sub); font-size: 10.9px; }
-  .lrow-meta { font-size: 11px; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lrow-price { font-size: 13.4px; font-weight: 800; color: var(--fg); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lp-dep { font-size: 12.2px; font-weight: 600; color: var(--sub); }
+  .lp-tag { font-size: 10.5px; font-weight: 600; color: var(--sub); opacity: 0.85; }
+  .lrow-meta { font-size: 11.5px; color: var(--sub); line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lm-sup.vac { color: var(--good-fg); font-weight: 700; }
+  .lrow-right { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
   .lrow-score {
-    flex-shrink: 0; padding: 5px 7px; border-radius: 8px; background: var(--surface);
+    padding: 4px 8px; border-radius: 8px; background: var(--surface);
     border: 1px solid var(--border); font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums; white-space: nowrap;
   }
+  .lrow-rate {
+    font-size: 10.5px; font-weight: 700; color: var(--sub);
+    font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -0.02em;
+  }
+  .lrow-rate.low { color: var(--good-fg); }
+  .lrow-rate.high { color: var(--warn-fg); }
 
   /* Selected detail */
   .det { padding: 0 14px 26px; display: flex; flex-direction: column; gap: 11px; }
@@ -663,7 +671,12 @@
     .budget-box { padding: 5px 8px 6px; gap: 4px; }
     .b-title span { display: none; }
     .sl-row { grid-template-columns: 38px 1fr 66px; gap: 6px; }
-    .lrow-top .tbadge { display: none; }
+    button.lrow { padding: 11px 12px; gap: 10px; }
+    .lrow-badge { width: 46px; height: 46px; }
+    .lrow-name { font-size: 14px; }
+    .lrow-price { font-size: 12.8px; }
+    .lp-dep { font-size: 11.6px; }
+    .lrow-meta { font-size: 11px; }
     .det-nav { top: 52px; }
     .map-bar {
       gap: 4px; left: 8px; right: 8px; top: 8px;
@@ -712,9 +725,8 @@
       </div>
       <div class="budget-box" id="budget-box">
         <div class="b-head">
-          <span class="b-title">임대조건 <span style="font-weight:600;opacity:.8">(잔금80%·연4% 가정)</span></span>
+          <span class="b-title">최대 전환 기준 <span style="font-weight:600;color:var(--sub)">(대출80%·연4%)</span></span>
           <div class="b-acts">
-            <button type="button" class="bpill conv on" id="b-conv">최대 전환</button>
             <button type="button" class="bpill mgmt on" id="b-mgmt">관리비 15만</button>
             <button type="button" class="bpill" id="b-preset-100">월 100만</button>
             <button type="button" class="bpill reset" id="b-reset">초기화</button>
@@ -783,13 +795,12 @@
         <button type="button" class="tm-pill" data-tm-chip="le80">합 80분↓</button>
         <button type="button" class="tm-pill" data-tm-chip="vac">공가있음</button>
         <button type="button" class="tm-pill" data-tm-chip="prio">우선공급</button>
-        <button type="button" class="tm-pill conv on" data-tm-conv="1">최대 전환</button>
         <button type="button" class="tm-pill mgmt on" data-tm-mgmt="1">관리비 15만</button>
         <button type="button" class="tm-close" id="tm-close" aria-label="표 닫기">✕</button>
       </div>
     </div>
     <div class="tm-wrap" id="tm-wrap"></div>
-    <div class="tm-foot">월 부담 = 잔금 80% 은행대출이자(연 4% 가정) + 월임대료 + 관리비(토글 15만) · 전환이율 연 6.0%(월세→보증금, 서울시·SH 50% / 서울리츠 20%) · 지난경쟁: SH ’24~’26-2차 공식 결과(8개 PDF) + ’22~’23 아영이네 데이터랩 · 배점: 출퇴근40·면적·공급30·월부담30</div>
+    <div class="tm-foot">표시 금액은 보증금 최대 전환 기준 · 월 부담 = 잔금 80% 은행대출이자(연 4% 가정) + 월임대료 + 관리비(토글 15만) · 지난경쟁: SH ’24~’26-2차 공식 결과(8개 PDF) + ’22~’23 데이터랩 · 배점: 출퇴근40·면적·공급30·월부담30</div>
   </div>
 </div>
 
@@ -813,8 +824,8 @@
         <p><b>우선공급</b>: 2세 미만 자녀 가구 → 해당 자치구 거주 → 배점(서울 3년 3점 + 대표신청자 청약 24회↑ 3점 = 6점) → 거주기간 순. <b>일반공급</b>: 서울·연접지역 1순위 추첨(<b>우선공급 탈락 시 일반으로 자동 전환</b>).</p>
       </div>
       <div class="help-item">
-        <h3>서울시·SH (전환50%) vs 서울리츠1·2호 (리츠20%)</h3>
-        <p>단지를 소유한 주체 차이입니다. <b>서울시·SH</b> 소유는 기준 월세의 최대 <b>50%</b>까지 보증금으로 전환할 수 있어(연 6.0%) 월 부담을 크게 줄일 수 있고, <b>서울리츠</b>는 최대 <b>20%</b>까지만 전환 가능합니다.</p>
+        <h3>최대 전환 기준 안내</h3>
+        <p>표시된 월 부담금과 보증금은 모두 <b>보증금 최대 전환</b> 적용 금액입니다. 서울시·SH 소유 단지는 기준 월세의 최대 50%, 서울리츠 소유 단지는 최대 20%까지 보증금 전환(연 6.0%)이 가능하며 이 차이가 이미 반영되어 있습니다. 기준 조건은 단지 상세의 <b>[별표1]</b> 표에서 확인할 수 있습니다.</p>
       </div>
     </div>
   </div>
@@ -855,7 +866,7 @@ let filterLe80 = false;
 let filterVac = false;
 let filterPrio = false;
 let searchQuery = '';
-let useMaxConv = true;
+const useMaxConv = true;
 let includeMgmt = true;
 let maxMonCap = MAX_MON_SLIDER;
 let maxDepCapMil = MAX_DEP_SLIDER;
@@ -1090,8 +1101,7 @@ function getSortedList(baseList) {
 
 function getRankInfo(list, item) {
   const rank = 1 + list.filter(x => x.sc.total > item.sc.total).length;
-  const tied = list.filter(x => x.sc.total === item.sc.total).length > 1;
-  return { rank, label: `${tied ? '공동 ' : ''}${rank}위`, isTop: rank === 1 };
+  return { rank, label: `${rank}위`, isTop: rank === 1 };
 }
 
 function syncBudgetUI() {
@@ -1099,7 +1109,6 @@ function syncBudgetUI() {
   const slDep = document.getElementById('sl-dep');
   const valMon = document.getElementById('val-mon');
   const valDep = document.getElementById('val-dep');
-  const btnConv = document.getElementById('b-conv');
   const btnMgmt = document.getElementById('b-mgmt');
   const btn100 = document.getElementById('b-preset-100');
   const btnReset = document.getElementById('b-reset');
@@ -1122,15 +1131,9 @@ function syncBudgetUI() {
     valDep.classList.remove('dim');
   }
 
-  btnConv.classList.toggle('on', useMaxConv);
-  btnConv.textContent = useMaxConv ? '최대 전환' : '기준 조건';
   btnMgmt.classList.toggle('on', includeMgmt);
   btn100.classList.toggle('on', maxMonCap === 100 && maxDepCapMil >= MAX_DEP_SLIDER);
   btnReset.classList.toggle('show', isBudgetFiltered());
-  document.querySelectorAll('[data-tm-conv]').forEach(el => {
-    el.classList.toggle('on', useMaxConv);
-    el.textContent = useMaxConv ? '최대 전환' : '기준 조건';
-  });
   document.querySelectorAll('[data-tm-mgmt]').forEach(el => el.classList.toggle('on', includeMgmt));
 }
 
@@ -1750,21 +1753,19 @@ function renderPanel(list) {
     }
 
     const sorted = getSortedList(list);
-    const modeShort = useMaxConv ? '전환' : '기준';
-    const mgmtTag = includeMgmt ? '관15' : '관별도';
+    const mgmtSuffix = includeMgmt ? '' : '<span class="lp-tag">관별도</span>';
     body.innerHTML = `<div class="list-wrap">${sorted.map(c => {
       const rk = getRankInfo(list, c);
       const grpLbl = c.grp === 'sh' ? '신혼' : '청년';
-      const convLbl = c.maxPct === 50 ? '전환50%' : '리츠20%';
-      const convTip = `${c.owner} 소유 · 월세→보증금 최대 ${c.maxPct}% 전환`;
-      const vacChip = c.sm.prio > 0
-        ? `<span class="sub-chip vac">우선${c.sm.prio}·일반${c.sm.gen}</span>`
-        : (c.sm.gen > 0 ? `<span class="sub-chip vac">일반${c.sm.gen}</span>` : `<span class="sub-chip">예비만</span>`);
       const supplyTxt = c.sm.prio > 0
         ? `우${c.sm.prio}·일${c.sm.gen}·예${c.sm.res}`
         : (c.sm.gen > 0 ? `일${c.sm.gen}·예${c.sm.res}` : `예비${c.sm.res}`);
+      const supCls = c.sm.vac > 0 ? 'lm-sup vac' : 'lm-sup';
       const lr = c.hist && c.hist.latest;
-      const lrTxt = lr ? ` · 직전 ${fmtRate(lr.rate)}` : '';
+      const rateVal = (lr && lr.rate != null) ? lr.rate : (c.hist && c.hist.avgRate != null ? c.hist.avgRate : null);
+      const ratePrefix = (lr && lr.rate != null) ? '직전' : '평균';
+      const rateCls = rateVal != null ? (rateVal < 10 ? ' low' : (rateVal >= 80 ? ' high' : '')) : '';
+      const rateHtml = rateVal != null ? `<span class="lrow-rate${rateCls}">${ratePrefix} ${fmtRate(rateVal)}</span>` : '';
       const scoreTip = `출퇴근 ${c.sc.commute}/40 · 면적·공급 ${c.sc.space}/30 · 월부담 ${c.sc.cost}/30`;
       return `
         <button type="button" class="lrow" data-id="${c.id}">
@@ -1776,13 +1777,14 @@ function renderPanel(list) {
             <div class="lrow-top">
               <span class="rk ${rk.isTop ? 'top' : ''}">${rk.label}</span>
               <span class="lrow-name">${escHtml(c.name)}</span>
-              <span class="tbadge t-${c.grp}" title="${escHtml(convTip)}">${convLbl}</span>
-              ${vacChip}
             </div>
-            <div class="lrow-price">월 ${c.sm.monRange} <span>(${modeShort}·${mgmtTag}) · 보 ${c.sm.depRange}</span></div>
-            <div class="lrow-meta">${escHtml(c.gu)} · ${c.sm.acRange} · ${supplyTxt} · 을지${c.nam}·도곡${c.dogok}${lrTxt}</div>
+            <div class="lrow-price">월 ${c.sm.monRange}<span class="lp-dep">· 보증금 ${c.sm.depRange}</span>${mgmtSuffix}</div>
+            <div class="lrow-meta">${escHtml(c.gu)} · <span class="${supCls}">${supplyTxt}</span> · 을지${c.nam}·도곡${c.dogok}분</div>
           </div>
-          <span class="lrow-score" title="${scoreTip}">${c.sc.total}점</span>
+          <div class="lrow-right">
+            <span class="lrow-score" title="${scoreTip}">${c.sc.total}점</span>
+            ${rateHtml}
+          </div>
         </button>`;
     }).join('')}</div>`;
 
@@ -1899,7 +1901,7 @@ function renderPanel(list) {
           <div class="det-badges">
             <span class="rk ${rk.isTop ? 'top' : ''}">${rk.label}</span>
             <span class="tbadge t-${sel.grp}">${grpFull}</span>
-            <span class="sub-chip">${sel.owner} · 전환 ${sel.maxPct}%</span>
+            ${sel.sm.vac > 0 ? `<span class="sub-chip vac">공가 ${sel.sm.vac}호</span>` : '<span class="sub-chip">예비모집</span>'}
           </div>
           <h2 class="det-name">${escHtml(sel.name)}</h2>
           <div class="det-sub">${escHtml(sel.addr)}</div>
@@ -1911,8 +1913,8 @@ function renderPanel(list) {
       <div id="media-slot"></div>
 
       <div class="g2">
-        <div class="st"><div class="st-l">월 부담 (${modeLbl} · ${mgmtLbl})</div><div class="st-v">${sel.sm.monRange}</div><div class="st-s">이자 ${sel.sm.intRange} + 월세 ${sel.sm.rentRange}${includeMgmt ? ' + 관15' : ''}</div></div>
-        <div class="st"><div class="st-l">임대보증금 (${modeLbl})</div><div class="st-v">${sel.sm.depRange}</div><div class="st-s">계약 20% ${sel.sm.downRange} · 잔금 80% ${sel.sm.balRange}</div></div>
+        <div class="st"><div class="st-l">월 부담 (최대전환 · ${includeMgmt ? '관15' : '관별도'})</div><div class="st-v">${sel.sm.monRange}</div><div class="st-s">이자 ${sel.sm.intRange} + 월세 ${sel.sm.rentRange}${includeMgmt ? ' + 관15' : ''}</div></div>
+        <div class="st"><div class="st-l">임대보증금 (최대 전환)</div><div class="st-v">${sel.sm.depRange}</div><div class="st-s">계약 20% ${sel.sm.downRange} · 잔금 80% ${sel.sm.balRange}</div></div>
         <div class="st"><div class="st-l">전용 평수 · 공급호수</div><div class="st-v">${sel.sm.pyRange} <span style="font-size:11px;font-weight:700;color:var(--sub)">(${sel.sm.acRange})</span></div><div class="st-s">총 ${sel.sm.count}호 · 우선 ${sel.sm.prio} · 일반 ${sel.sm.gen} · 예비 ${sel.sm.res}</div></div>
         <div class="st"><div class="st-l">출퇴근 (평일 08시)</div><div class="st-v">을지 ${sel.nam} · 도곡 ${sel.dogok}분</div><div class="st-s">합 ${sel.sum}분 · 대중교통 편도</div></div>
       </div>
@@ -1995,15 +1997,10 @@ function renderTableModal() {
   tm.querySelectorAll('[data-tm-chip="le80"]').forEach(b => b.classList.toggle('on', filterLe80));
   tm.querySelectorAll('[data-tm-chip="vac"]').forEach(b => b.classList.toggle('on', filterVac));
   tm.querySelectorAll('[data-tm-chip="prio"]').forEach(b => b.classList.toggle('on', filterPrio));
-  tm.querySelectorAll('[data-tm-conv]').forEach(b => {
-    b.classList.toggle('on', useMaxConv);
-    b.textContent = useMaxConv ? '최대 전환' : '기준 조건';
-  });
   tm.querySelectorAll('[data-tm-mgmt]').forEach(b => b.classList.toggle('on', includeMgmt));
 
   const list = getVisible();
-  const modeLbl = useMaxConv ? '최대 전환' : '기준';
-  document.getElementById('tm-title').textContent = `2026년 3차 행복주택 상세 비교표 (${list.length}곳 · ${modeLbl})`;
+  document.getElementById('tm-title').textContent = `2026년 3차 행복주택 비교표 (${list.length}곳 · 최대전환)`;
   const cols = [
     ['name', '단지', 'asc'],
     ['total', '총점', 'desc'],
@@ -2063,7 +2060,7 @@ function renderTableModal() {
         </td>
         <td><b>${c.sc.total}점</b></td>
         <td><b>${c.sm.monRange}</b><span class="tc-sub">${monSub}</span></td>
-        <td><b>${c.sm.depRange}</b><span class="tc-sub">${c.owner} ${c.maxPct}%</span></td>
+        <td><b>${c.sm.depRange}</b><span class="tc-sub">계약 ${c.sm.downRange}</span></td>
         <td>${c.sm.rentRange}</td>
         <td><b>${c.sm.count}호</b><span class="tc-sub">우${c.sm.prio} · 일${c.sm.gen} · 예${c.sm.res}</span></td>
         <td>${(() => {
@@ -2126,15 +2123,6 @@ function resetAllFilters() {
   document.getElementById('q-clear').classList.remove('show');
   syncFilterUI();
   update(true);
-  if (tmOpen) renderTableModal();
-}
-
-function toggleConv() {
-  useMaxConv = !useMaxConv;
-  if (selectedId && !getVisible().some(x => x.id === selectedId)) {
-    selectedId = null; routeFocus = 'both';
-  }
-  update(false);
   if (tmOpen) renderTableModal();
 }
 
@@ -2222,7 +2210,6 @@ document.getElementById('sl-dep').addEventListener('input', (e) => {
   if (selectedId && !getVisible().some(x => x.id === selectedId)) { selectedId = null; routeFocus = 'both'; }
   update(false);
 });
-document.getElementById('b-conv').addEventListener('click', toggleConv);
 document.getElementById('b-mgmt').addEventListener('click', toggleMgmt);
 document.getElementById('b-preset-100').addEventListener('click', () => {
   maxMonCap = (maxMonCap === 100 && maxDepCapMil >= MAX_DEP_SLIDER) ? MAX_MON_SLIDER : 100;
@@ -2267,9 +2254,6 @@ document.querySelectorAll('[data-tm-gf]').forEach(btn => {
 });
 document.querySelectorAll('[data-tm-chip]').forEach(btn => {
   btn.addEventListener('click', () => toggleChip(btn.dataset.tmChip));
-});
-document.querySelectorAll('[data-tm-conv]').forEach(btn => {
-  btn.addEventListener('click', toggleConv);
 });
 document.querySelectorAll('[data-tm-mgmt]').forEach(btn => {
   btn.addEventListener('click', toggleMgmt);
