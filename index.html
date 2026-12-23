@@ -224,8 +224,8 @@
     background: var(--surface); border: 1px solid var(--border); color: var(--sub); white-space: nowrap; flex-shrink: 0;
   }
   .sub-chip.vac { background: var(--good-bg); border-color: rgba(16,185,129,0.28); color: var(--good-fg); }
-  .lrow-price { font-size: 14px; font-weight: 800; color: var(--fg); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lp-dep { font-size: 13px; font-weight: 600; color: var(--sub); }
+  .lrow-price { font-size: 14px; font-weight: 800; color: var(--fg); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 1px; column-gap: 5px; }
+  .lp-dep { font-size: 13px; font-weight: 600; color: var(--sub); white-space: nowrap; }
   .lp-tag { font-size: 12px; font-weight: 600; color: var(--sub); opacity: 0.85; }
   .lrow-meta { font-size: 12px; color: var(--sub); line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lm-sup.vac { color: var(--good-fg); font-weight: 700; }
@@ -726,7 +726,7 @@
     .budget-box { display: none; }
     .search-bar.show-budget .budget-box { display: flex; }
     .lrow-price { font-size: 14px; }
-    .lp-dep { font-size: 13px; }
+    .lp-dep { font-size: 12px; }
     .m-th { width: 58px; height: 44px; }
     details.more summary { min-height: 44px; }
     .pdf-links a { display: inline-block; padding: 12px 0; }
@@ -953,8 +953,11 @@ function isBudgetFiltered() {
   return maxMonCap < MAX_MON_SLIDER || maxDepCapMil < MAX_DEP_SLIDER;
 }
 
+function fmtEokNum(depK) {
+  return (depK / 100000).toFixed(2).replace(/\.?0+$/, '');
+}
 function fmtEok(depK) {
-  if (depK >= 100000) return (depK / 100000).toFixed(2) + '억';
+  if (depK >= 100000) return fmtEokNum(depK) + '억';
   return Math.round(depK / 10).toLocaleString('ko-KR') + '만';
 }
 function fmtMan(k) {
@@ -1967,7 +1970,7 @@ function renderPanel(list) {
               <span class="rk ${rk.isTop ? 'top' : ''}">${rk.label}</span>
               <span class="lrow-name">${escHtml(c.name)}</span>
             </div>
-            <div class="lrow-price">월 ${c.sm.monRange}<span class="lp-dep">· 보증금 ${c.sm.depRange}</span>${mgmtSuffix}</div>
+            <div class="lrow-price">월 ${c.sm.monRange}<span class="lp-dep">· 보 ${c.sm.depRange} · 월세 ${c.sm.rentRange}</span>${mgmtSuffix}</div>
             <div class="lrow-meta">${escHtml(c.gu)} · <span class="${supCls}">${supplyTxt}</span> · 을지${c.nam}·도곡${c.dogok}분</div>
           </div>
           <div class="lrow-right">
@@ -2103,7 +2106,7 @@ function renderPanel(list) {
 
       <div class="g2">
         <div class="st"><div class="st-l">월 부담 (최대전환 · ${includeMgmt ? '관15' : '관별도'})</div><div class="st-v">${sel.sm.monRange}</div><div class="st-s">이자 ${sel.sm.intRange} + 월세 ${sel.sm.rentRange}${includeMgmt ? ' + 관15' : ''}</div></div>
-        <div class="st"><div class="st-l">임대보증금 (최대 전환)</div><div class="st-v">${sel.sm.depRange}</div><div class="st-s">계약 20% ${sel.sm.downRange} · 잔금 80% ${sel.sm.balRange}</div></div>
+        <div class="st"><div class="st-l">보증금 · 월세 (최대 전환)</div><div class="st-v">${sel.sm.depRange} <span style="font-size:12px;font-weight:700;color:var(--sub)">/ 월세 ${sel.sm.rentRange}</span></div><div class="st-s">계약 20% ${sel.sm.downRange} · 잔금 80% ${sel.sm.balRange}</div></div>
         <div class="st"><div class="st-l">전용 평수 · 공급호수</div><div class="st-v">${sel.sm.pyRange} <span style="font-size:12px;font-weight:700;color:var(--sub)">(${sel.sm.acRange})</span></div><div class="st-s">총 ${sel.sm.count}호 · 우선 ${sel.sm.prio} · 일반 ${sel.sm.gen} · 예비 ${sel.sm.res}</div></div>
         <div class="st"><div class="st-l">출퇴근 (평일 08시)</div><div class="st-v">을지 ${sel.nam} · 도곡 ${sel.dogok}분</div><div class="st-s">합 ${sel.sum}분 · 대중교통 편도</div></div>
       </div>
